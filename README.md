@@ -45,6 +45,12 @@ different contents:
 ./build/dirdiff --hashes ./project-a ./project-b
 ```
 
+Use `--summary` to print the total number of differences found:
+
+```sh
+./build/dirdiff --summary ./project-a ./project-b
+```
+
 Exit status:
 
 - `0`: the directory trees are equivalent

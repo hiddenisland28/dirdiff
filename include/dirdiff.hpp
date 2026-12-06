@@ -8,6 +8,7 @@ namespace fs = std::filesystem;
 
 struct CompareOptions {
     bool showHashes = false;
+    bool showSummary = false;
 };
 
 int compareDirectories(const fs::path& left,

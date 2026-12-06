@@ -14,7 +14,8 @@ void printUsage() {
                  "Options:\n"
                  "  -h, --help     Show this help message\n"
                  "      --version  Show version information\n"
-                 "      --hashes   Print SHA-256 hashes for differing files\n";
+                 "      --hashes   Print SHA-256 hashes for differing files\n"
+                 "      --summary  Print the number of differences found\n";
 }
 
 } // namespace
@@ -35,6 +36,10 @@ int main(int argc, char** argv) {
         }
         if (argument == "--hashes") {
             options.showHashes = true;
+            continue;
+        }
+        if (argument == "--summary") {
+            options.showSummary = true;
             continue;
         }
         if (argument.rfind("-", 0) == 0) {

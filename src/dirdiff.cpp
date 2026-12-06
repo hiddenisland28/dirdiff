@@ -147,5 +147,10 @@ int compareDirectories(const fs::path& left,
         }
     }
 
+    if (options.showSummary) {
+        output << differences << (differences == 1 ? " difference found\n"
+                                                    : " differences found\n");
+    }
+
     return differences == 0 ? 0 : 1;
 }

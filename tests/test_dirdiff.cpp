@@ -80,6 +80,18 @@ int main() {
         }
     }
 
+    {
+        CompareOptions options;
+        options.showSummary = true;
+        std::ostringstream output;
+        int result = compareDirectories(base / "left", base / "right", output, options);
+        if (result != 1 || output.str().find("difference") == std::string::npos) {
+            std::cerr << "FAIL: summary output\n" << output.str();
+            fs::remove_all(base);
+            return 1;
+        }
+    }
+
     fs::remove_all(base);
     std::cout << "dirdiff tests passed\n";
     return 0;
